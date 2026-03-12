@@ -1,0 +1,106 @@
+# =============================================================================
+# DevSetUp-AI-2026 — AI Development Workflow Definition
+# 7-Step AI-driven software development lifecycle
+# =============================================================================
+
+name: AI Development Workflow
+version: "1.0"
+description: >
+  End-to-end AI-driven development workflow using Claude, Gemini, and Warp
+  for PRD creation, code building, testing, and deployment.
+
+steps:
+  - id: 1
+    name: PRD Prompting
+    description: Create initial PRD using Claude App on Mac
+    tool: claude-desktop
+    input: User idea / requirements
+    output: Draft PRD (markdown)
+    guide: workflow/01_prd_prompting.md
+
+  - id: 2
+    name: PRD Refining
+    description: Refine and expand PRD using Google Gemini
+    tool: gemini-cli
+    input: Draft PRD
+    output: Refined PRD with technical details
+    guide: workflow/02_prd_refining.md
+
+  - id: 3
+    name: PRD Finishing
+    description: Finalize PRD with Claude for consistency and completeness
+    tool: claude-code
+    input: Refined PRD
+    output: Final PRD ready for implementation
+    guide: workflow/03_prd_finishing.md
+
+  - id: 4
+    name: Code Building
+    description: Implement code using Warp terminal with AI agents
+    tool: warp
+    input: Final PRD
+    output: Working codebase
+    guide: workflow/04_code_building.md
+
+  - id: 5
+    name: Commit & PR
+    description: Commit code and create PR to local and GitHub repos
+    tool: gh-cli
+    input: Working codebase
+    output: Pull request on GitHub
+    guide: workflow/05_commit_pr.md
+
+  - id: 6
+    name: Testing & Debugging
+    description: Create test scenarios, run tests, and debug with Warp
+    tool: warp
+    input: Codebase + test scenarios
+    output: Tested and verified code
+    guide: workflow/06_testing.md
+
+  - id: 7
+    name: Run
+    description: Deploy and run the application
+    tool: docker / native
+    input: Verified codebase
+    output: Running application
+    guide: workflow/07_run.md
+
+tools:
+  required:
+    - name: Claude App (macOS Desktop)
+      purpose: PRD creation via natural language prompting
+      install: "Download from claude.ai/download"
+
+    - name: Gemini CLI
+      purpose: PRD refinement and technical expansion
+      install: "npm install -g @google/gemini-cli"
+
+    - name: Claude Code
+      purpose: PRD finalization and code review
+      install: "curl -fsSL https://claude.ai/install.sh | bash"
+
+    - name: Warp Terminal
+      purpose: AI-powered code building and debugging
+      install: "brew install --cask warp (macOS) / apt install warp-terminal (Linux)"
+
+    - name: GitHub CLI
+      purpose: Version control, commit, and PR management
+      install: "brew install gh (macOS) / apt install gh (Linux)"
+
+    - name: Docker
+      purpose: Containerized application deployment
+      install: "brew install --cask docker (macOS) / apt install docker-ce (Linux)"
+
+  optional:
+    - name: Ollama
+      purpose: Local LLM for offline AI assistance
+      install: "curl -fsSL https://ollama.com/install.sh | sh"
+
+    - name: Google Antigravity
+      purpose: Agent-first IDE for multi-agent development
+      install: "Download from antigravity.google/download"
+
+    - name: Perplexity Comet
+      purpose: AI-native browser for research
+      install: "Download from perplexity.ai/comet"
