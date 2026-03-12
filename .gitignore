@@ -1,0 +1,27 @@
+# Environment variables (contains secrets)
+.env
+*.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Node modules (if Gemini CLI local dev)
+node_modules/
+
+# Generated docs (project-specific, not template)
+docs/prd_draft_*.md
+docs/prd_refined_*.md
+docs/prd_final_*.md
